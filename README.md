@@ -1,3 +1,80 @@
+# Census Income Prediction with FastAPI
+
+**Author:** Jason Mathews
+
+**Course:** WGU D501 Machine Learning DevOps
+
+## Project Repository
+
+https://github.com/jmat398/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
+
+## Project Overview
+
+This project trains a Random Forest classifier to predict
+whether annual income exceeds $50,000 and makes predictions
+available through a FastAPI REST API.
+
+## Model Performance
+
+| Metric | Test Score |
+|---|---:|
+| Precision | 0.7932 |
+| Recall | 0.5918 |
+| F1 score | 0.6779 |
+
+The model was trained on 26,048 records and evaluated on
+6,513 held-out records.
+
+## API Endpoints
+
+- GET / : Returns a welcome message.
+- POST /data/ : Returns an income classification.
+- GET /docs : Provides interactive API documentation.
+
+## Reproduce the Project
+
+Create and activate the environment:
+
+    conda env create -f environment.yml
+    conda activate fastapi
+
+Train the model:
+
+    python train_model.py
+
+Run unit tests:
+
+    pytest test_ml.py -v
+
+Check code quality:
+
+    flake8 . --count --max-complexity=10 --max-line-length=127
+
+Start the API:
+
+    uvicorn main:app --host 127.0.0.1 --port 8000
+
+In a separate terminal, test the API:
+
+    python local_api.py
+
+## Validation
+
+- Four unit tests passed locally.
+- Flake8 reported zero errors.
+- GET and POST requests returned HTTP 200.
+- Model card and categorical slice results are included.
+
+## Attribution
+
+Based on the provided Udacity starter repository.
+ChatGPT assisted with implementation, troubleshooting,
+and documentation. The project was executed and tested locally.
+
+---
+
+## Original Starter Project Instructions
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 # Environment Set up (pip or conda)
